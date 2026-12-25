@@ -1,4 +1,5 @@
 'use client';
+import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from 'react';
 import type { ServiceItem } from './Homepage';
 
@@ -30,10 +31,10 @@ const defaultServices = [
 ];
 
 const stats = [
-    { icon: 'Client.png', count: 150, suffix: '+', label: 'Happy Clients' },
-    { icon: 'Projects Delivered.png', count: 100, suffix: '+', label: 'Projects Delivered' },
-    { icon: 'Years of Experience.png', count: 5, suffix: '+', label: 'Years of Experience' },
-    { icon: 'Client-Centric Approach.png', count: 98, suffix: '%', label: 'Client Satisfaction' },
+    { icon: 'Client.png', key: 'happy_clients' as const, label: 'Happy Clients' },
+    { icon: 'Projects Delivered.png', key: 'projects' as const, label: 'Projects Delivered' },
+    { icon: 'Years of Experience.png', key: 'years' as const, label: 'Years of Experience' },
+    { icon: 'Client-Centric Approach.png', key: 'client_satisfaction' as const, label: 'Client Satisfaction' },
 ];
 
 const process = [
@@ -62,6 +63,7 @@ const plans = [
 ];
 
 export default function ServicesPage({ services }: { services: ServiceItem[] | null }) {
+    const nums = useStats();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const [isHeaderSolid, setIsHeaderSolid] = useState(false);
@@ -158,7 +160,7 @@ export default function ServicesPage({ services }: { services: ServiceItem[] | n
                                     <img src={`${ICON}/${s.icon}`} alt={`${s.label} Icon`} width="24" height="24" />
                                 </div>
                                 <div>
-                                    <div className="num" data-count={s.count} data-suffix={s.suffix}>0</div>
+                                    <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
                                     <div className="label">{s.label}</div>
                                 </div>
                             </div>

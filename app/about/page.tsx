@@ -1,12 +1,13 @@
 'use client';
+import { useStats } from "../../components/StatsProvider";
 import React, { useEffect } from 'react';
 
 /* ---------- Data ---------- */
 const stats = [
-    { count: 150, suffix: '+', label: 'Happy Clients', img: 'Client.png', alt: 'Happy Clients Icon' },
-    { count: 100, suffix: '+', label: 'Projects Delivered', img: 'Projects Delivered.png', alt: 'Projects Delivered Icon' },
-    { count: 5, suffix: '+', label: 'Years of Experience', img: 'Years of Experience.png', alt: 'Years of Experience Icon' },
-    { count: 98, suffix: '%', label: 'Client Satisfaction', img: 'Client-Centric Approach.png', alt: 'Client Satisfaction Icon' },
+    { key: 'happy_clients' as const, label: 'Happy Clients', img: 'Client.png', alt: 'Happy Clients Icon' },
+    { key: 'projects' as const, label: 'Projects Delivered', img: 'Projects Delivered.png', alt: 'Projects Delivered Icon' },
+    { key: 'years' as const, label: 'Years of Experience', img: 'Years of Experience.png', alt: 'Years of Experience Icon' },
+    { key: 'client_satisfaction' as const, label: 'Client Satisfaction', img: 'Client-Centric Approach.png', alt: 'Client Satisfaction Icon' },
 ];
 
 const team = [
@@ -81,6 +82,7 @@ const MarqueeTrack = ({ reverse = false }: { reverse?: boolean }) => (
 );
 
 export default function AboutPage() {
+    const nums = useStats();
     // Scroll reveal and count-up stats animations
     useEffect(() => {
         const revealEls = document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
@@ -158,7 +160,7 @@ export default function AboutPage() {
                                     <img src={`./assets/images/${s.img}`} alt={s.alt} width="24" height="24" />
                                 </div>
                                 <div>
-                                    <div className="num" data-count={s.count} data-suffix={s.suffix}>0</div>
+                                    <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
                                     <div className="label">{s.label}</div>
                                 </div>
                             </div>

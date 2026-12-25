@@ -1,4 +1,5 @@
 'use client';
+import { useStats } from "../../components/StatsProvider";
 import React, { useEffect } from 'react';
 
 const Svg = ({
@@ -22,12 +23,12 @@ const delay = (i: number, base: number, step = 0.06) =>
 
 /* ---------- Data ---------- */
 const stats = [
-    { count: 150, suffix: '+', label: 'Research Members', img: 'Client.png' },
-    { count: 80, suffix: '+', label: 'Published Papers', img: 'Projects Delivered.png' },
-    { count: 35, suffix: '+', label: 'Research Events', img: 'Years of Experience.png' },
-    { count: 20, suffix: '+', label: 'Research Projects', img: 'Client-Centric Approach.png' },
-    { count: 12, suffix: '+', label: 'Industry Collaborations', img: 'Client-Centric Approach.png' },
-    { count: 95, suffix: '%', label: 'Member Satisfaction', img: 'Client-Centric Approach.png' },
+    { key: 'researchers' as const, label: 'Research Members', img: 'Client.png' },
+    { key: 'publications' as const, label: 'Published Papers', img: 'Projects Delivered.png' },
+    { key: 'research_events' as const, label: 'Research Events', img: 'Years of Experience.png' },
+    { key: 'projects' as const, label: 'Research Projects', img: 'Client-Centric Approach.png' },
+    { key: 'partners' as const, label: 'Industry Collaborations', img: 'Client-Centric Approach.png' },
+    { key: 'member_satisfaction' as const, label: 'Member Satisfaction', img: 'Client-Centric Approach.png' },
 ];
 
 const drivers = [
@@ -74,6 +75,7 @@ const values = [
 ];
 
 export default function AboutCommunityPage() {
+    const nums = useStats();
     // Scroll reveal and count-up stats animations
     useEffect(() => {
         const revealEls = document.querySelectorAll('.reveal');
@@ -152,7 +154,7 @@ export default function AboutCommunityPage() {
                                     <img src={`./assets/images/${s.img}`} alt={`${s.label} Icon`} width="24" height="24" />
                                 </div>
                                 <div>
-                                    <div className="num" data-count={s.count} data-suffix={s.suffix}>0</div>
+                                    <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
                                     <div className="label">{s.label}</div>
                                 </div>
                             </div>

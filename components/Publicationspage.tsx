@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
+import { useStats } from "./StatsProvider";
 import React, { useEffect, useMemo, useState } from 'react';
 
 /* ---------- Types (served by Laravel) ---------- */
@@ -39,19 +40,19 @@ const DownloadIcon = () => (
 /* ---------- Stats ---------- */
 const stats = [
     {
-        value: '50+', label: 'Research Publications',
+        key: 'publications' as const, label: 'Research Publications',
         icon: (<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></>),
     },
     {
-        value: '25+', label: 'Research Authors',
+        key: 'authors' as const, label: 'Research Authors',
         icon: (<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>),
     },
     {
-        value: '10+', label: 'Research Areas',
+        key: 'areas' as const, label: 'Research Areas',
         icon: (<><path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" /></>),
     },
     {
-        value: '500+', label: 'Total Downloads',
+        key: 'downloads' as const, label: 'Total Downloads',
         icon: (<><path d="M8 21h8M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></>),
     },
 ];
@@ -87,6 +88,7 @@ export default function PublicationsPage({
 }: {
     publications: PublicationItem[] | null;
 }) {
+    const nums = useStats();
     const list = publications ?? [];
 
     const [query, setQuery] = useState('');
@@ -166,7 +168,7 @@ export default function PublicationsPage({
                                     <Svg size={22}>{s.icon}</Svg>
                                 </div>
                                 <div>
-                                    <div className="num">{s.value}</div>
+                                    <div className="num">{nums[s.key].value}{nums[s.key].suffix}</div>
                                     <div className="label">{s.label}</div>
                                 </div>
                             </div>

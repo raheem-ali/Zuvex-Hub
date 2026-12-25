@@ -1,5 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
+import type { NewsItem } from "../lib/content";
+import NewsSection from "./NewsSection";
+import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from "react";
 
 /* ---------- Types for dynamic content (served by Laravel) ---------- */
@@ -96,10 +99,10 @@ const process = [
 ];
 
 const stats = [
-  { icon: "Client.png", num: "150+", label: "Happy Clients" },
-  { icon: "Projects Delivered.png", num: "100+", label: "Projects Delivered" },
-  { icon: "Years of Experience.png", num: "5+", label: "Years of Experience" },
-  { icon: "Client-Centric Approach.png", num: "98%", label: "Client Satisfaction" },
+  { icon: "Client.png", key: 'happy_clients' as const, label: "Happy Clients" },
+  { icon: "Projects Delivered.png", key: 'projects' as const, label: "Projects Delivered" },
+  { icon: "Years of Experience.png", key: 'years' as const, label: "Years of Experience" },
+  { icon: "Client-Centric Approach.png", key: 'client_satisfaction' as const, label: "Client Satisfaction" },
 ];
 
 /* Fallback content: only used if the Laravel API can't be reached */
@@ -167,10 +170,13 @@ const initials = (name: string) =>
 export default function HomePage({
   services,
   team,
+  news,
 }: {
+  news: NewsItem[];
   services: ServiceItem[] | null;
   team: TeamItem[] | null;
 }) {
+    const nums = useStats();
   const [heroCurrent, setHeroCurrent] = useState(0);
   const [testiCurrent, setTestiCurrent] = useState(0);
 
@@ -247,7 +253,7 @@ export default function HomePage({
                 </svg>
               </div>
               <div>
-                <div className="num">100+</div>
+                <div className="num">{nums.projects.value}{nums.projects.suffix}</div>
                 <div className="lbl">Projects Delivered</div>
               </div>
             </div>
@@ -348,13 +354,15 @@ export default function HomePage({
                 <div className="s-icon" style={{ margin: "0 auto 15px" }}>
                   <img src={`${ICON}/${s.icon}`} alt={`${s.label} icon`} width={54} height={54} />
                 </div>
-                <div className="num">{s.num}</div>
+                <div className="num">{nums[s.key].value}{nums[s.key].suffix}</div>
                 <div className="label">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      <NewsSection news={news} />
 
       {/* ===== TEAM (dynamic) ===== */}
       <section className="section" id="team">

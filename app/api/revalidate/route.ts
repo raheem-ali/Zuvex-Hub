@@ -8,6 +8,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout"); // every page
   return NextResponse.json({ revalidated: true });
 }

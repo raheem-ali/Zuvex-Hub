@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ScrollEffects from "../components/ScrollEffects";
 import Header from "../components/Header";
+import StatsProvider from "../components/StatsProvider";
+import { getStats } from "../lib/content";
 import Footer from "../components/Footer";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -14,13 +16,14 @@ export const metadata: Metadata = {
     "Zuvex Hub empowers businesses, researchers, and innovators with integrated solutions in technology, research, design, and digital transformation.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const stats = await getStats();
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ScrollEffects />
         <Header />
-        {children}
+        <StatsProvider rows={stats}>{children}</StatsProvider>
         <Footer />
       </body>
     </html>
