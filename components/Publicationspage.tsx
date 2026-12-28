@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
+import StatsBand from "./StatsBand";
 import { useStats } from "./StatsProvider";
 import React, { useEffect, useMemo, useState } from 'react';
 
@@ -159,23 +160,7 @@ export default function PublicationsPage({
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <section className="pf-stats-strip">
-                <div className="container">
-                    <div className="pf-stats-card reveal">
-                        {stats.map((s) => (
-                            <div className="pf-stat" key={s.label}>
-                                <div className="pf-stat-icon">
-                                    <Svg size={22}>{s.icon}</Svg>
-                                </div>
-                                <div>
-                                    <div className="num">{nums[s.key].value}{nums[s.key].suffix}</div>
-                                    <div className="label">{s.label}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <StatsBand />
 
             {/* ===== PUBLICATIONS LIST ===== */}
             <section className="section" style={{ paddingTop: '36px', paddingBottom: '70px' }}>

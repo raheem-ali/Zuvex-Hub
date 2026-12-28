@@ -1,4 +1,5 @@
 'use client';
+import StatsBand from "./StatsBand";
 import type { MemberItem } from '../lib/content';
 import { useStats } from "./StatsProvider";
 import React, { useEffect, useRef, useState } from 'react';
@@ -195,8 +196,9 @@ const explore = [
 const delay = (i: number, step = 0.04, base = 0.02) =>
     ({ '--reveal-delay': `${(base + i * step).toFixed(2)}s` } as React.CSSProperties);
 
-export default function ResearchCommunityPage({ members }: { members: MemberItem[] }) {
+export default function ResearchCommunityPage({ members, papers }: { members: MemberItem[]; papers: any[] }) {
     const nums = useStats();
+    const latest = papers.slice(0, 4).map((p) => ({ title: p.title, author: p.authors, date: p.year, tag: p.type, img: p.cover_url || "/logo.png", alt: p.title }));
     const [heroIndex, setHeroIndex] = useState(0);
     const [heroPaused, setHeroPaused] = useState(false);
     const membersRef = useRef<HTMLDivElement>(null);
@@ -263,47 +265,9 @@ export default function ResearchCommunityPage({ members }: { members: MemberItem
     return (
         <>
             {/* ===== HERO / BANNER ===== */}
-            <section
-                className="hero"
-                id="home"
-                onMouseEnter={() => setHeroPaused(true)}
-                onMouseLeave={() => setHeroPaused(false)}
-            >
-                <div className="hero-bg-slider">
-                    {heroImages.map((src, i) => (
-                        <div
-                            key={src}
-                            className={`hero-bg-slide${i === heroIndex ? ' active' : ''}`}
-                            style={{ backgroundImage: `url('${src}')` }}
-                        />
-                    ))}
-                </div>
-                <div className="hero-overlay"></div>
-                <div className="container">
-                    <div className="hero-text">
-                        <div className="eyebrow">INNOVATE • CREATE • GROW</div>
-                        <h1>One Hub, Many Solutions</h1>
-                        <p>
-                            ZUVEX HUB Empowering businesses, researchers, and innovators with integrated solutions
-                            in technology, research, design, and digital transformation.
-                        </p>
-                        <div className="hero-buttons">
-                            <a href="#join" className="btn btn-primary">Join Our Community</a>
-                            <a href="services.html" className="btn btn-outline">Explore Services</a>
-                        </div>
-                    </div>
-                </div>
-                <div className="hero-slider-dots">
-                    {heroImages.map((src, i) => (
-                        <button
-                            key={src}
-                            aria-label={`Go to slide ${i + 1}`}
-                            className={i === heroIndex ? 'active' : ''}
-                            onClick={() => setHeroIndex(i)}
-                        />
-                    ))}
-                </div>
-            </section>
+            <section className="simple-hero"><h1>Research Community</h1><p>A collaborative platform connecting researchers, scholars, students, and professionals.</p></section>
+
+            <StatsBand />
             <br /><br />
 
             {/* ===== PLATFORM / ABOUT COMMUNITY ===== */}
@@ -387,12 +351,12 @@ export default function ResearchCommunityPage({ members }: { members: MemberItem
                                     <div className="eyebrow">LATEST PUBLICATIONS</div>
                                     <h3>Explore Recent Research</h3>
                                 </div>
-                                <a href="#" className="view-all">
+                                <a href="/publications" className="view-all">
                                     View All Publications <Svg size={12}>{I.arrow}</Svg>
                                 </a>
                             </div>
-                            <div className="pub-row">
-                                {publications.map((p, i) => (
+                            <div className="pub-row pub-row--4">
+                                {latest.map((p, i) => (
                                     <div className="pub-card reveal" key={p.title} style={delay(i)}>
                                         <div className="pub-img"><img src={p.img} alt={p.alt} /></div>
                                         <div className="pub-body">
@@ -401,7 +365,7 @@ export default function ResearchCommunityPage({ members }: { members: MemberItem
                                                 <span>{p.author}</span><span>·</span><span>{p.date}</span>
                                                 <span className="tag">{p.tag}</span>
                                             </div>
-                                            <a className="pub-link" href="blog.html">
+                                            <a className="pub-link" href="/publications">
                                                 Read More <Svg size={12}>{I.arrow}</Svg>
                                             </a>
                                         </div>

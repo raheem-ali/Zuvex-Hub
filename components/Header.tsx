@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Info, Briefcase, GraduationCap, FolderKanban, Phone, LogIn } from "lucide-react";
+import { Home, Info, Briefcase, GraduationCap, FolderKanban, Phone, LogIn, Newspaper } from "lucide-react";
 
 const DASHBOARD_URL = process.env.NEXT_PUBLIC_DASHBOARD_URL ?? "https://dashboard.zuvexhub.com/login";
 
@@ -14,7 +14,6 @@ const navLinks = [
   {
     label: "Research Community", icon: GraduationCap, href: "/research-community",
     children: [
-      { label: "About Community", href: "/about-community" },
       { label: "Publications", href: "/publications" }
     ],
   },
@@ -25,6 +24,7 @@ const navLinks = [
       { label: "Project Details", href: "/portfolio-details" },
     ],
   },
+  { label: "News & Events", icon: Newspaper, href: "/news", children: [{ label: "News", href: "/news?type=news" }, { label: "Events", href: "/news?type=event" }] },
 ];
 
 const Caret = () => (
@@ -53,20 +53,20 @@ export default function Header() {
         <div className="container">
           <span className="topbar-name">ZUVEX HUB: One Hub, Many Solutions</span>
           <nav aria-label="Quick links">
-            <Link href="/#news">News</Link>
+            <Link href="/news">News</Link>
             <Link href="/publications">Publications</Link>
-            <a href={DASHBOARD_URL}><LogIn size={14} /> Dashboard sign in</a>
+            <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer"><LogIn size={14} /> Dashboard sign in</a>
           </nav>
         </div>
       </div>
       <div className="container nav-wrap">
         <div className="logo">
-          <Link href="/">ZUVEX<span>HUB</span></Link>
+          <Link href="/"><img src="/logo.png" alt="Zuvex Hub" style={{ height: 52, width: "auto" }} /></Link>
         </div>
 
         <ul className="nav-links" style={mobileMenuStyle}>
           {navLinks.map((l) => (
-            <li key={l.label} className={pathname === l.href ? "current" : undefined}>
+            <li key={l.label} className={(l.href === "/" ? pathname === "/" : pathname.startsWith(l.href) || l.children?.some((c) => pathname === c.href)) ? "current" : undefined}>
               <Link href={l.href}><l.icon size={16} />{l.label}{l.children && <Caret />}</Link>
               {l.children && (
                 <div className="nav-dropdown">
@@ -78,7 +78,7 @@ export default function Header() {
         </ul>
 
         <div className="nav-cta">
-          <Link href="/#get-in-touch" className="btn btn-primary" style={{ padding: "10px 20px" }}>
+          <Link href="/contact" className="btn btn-primary" style={{ padding: "10px 20px" }}>
             <Phone size={15} /> Contact
           </Link>
           <button className="burger" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>

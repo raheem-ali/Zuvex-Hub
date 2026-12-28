@@ -1,5 +1,6 @@
 'use client';
 
+import StatsBand from "./StatsBand";
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -99,61 +100,7 @@ export const PortfolioPage: React.FC<Props> = ({ projects }) => {
       </section>
 
       {/* ===== STATS STRIP ===== */}
-      <section className="pf-stats-strip">
-        <div className="container">
-          <div className="pf-stats-card reveal in-view">
-            <div className="pf-stat">
-              <div className="pf-stat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M20 6L9 17l-5-5" />
-                </svg>
-              </div>
-              <div>
-                <div className="num">120+</div>
-                <div className="label">Projects Delivered</div>
-              </div>
-            </div>
-            <div className="pf-stat">
-              <div className="pf-stat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 6v6l4 2" />
-                </svg>
-              </div>
-              <div>
-                <div className="num">95%</div>
-                <div className="label">Client Satisfaction</div>
-              </div>
-            </div>
-            <div className="pf-stat">
-              <div className="pf-stat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                </svg>
-              </div>
-              <div>
-                <div className="num">40+</div>
-                <div className="label">Research Publications</div>
-              </div>
-            </div>
-            <div className="pf-stat">
-              <div className="pf-stat-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <div className="num">8+</div>
-                <div className="label">Industries Served</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StatsBand />
 
       {/* ===== FILTER + GRID ===== */}
       <section className="pf-filter-section">

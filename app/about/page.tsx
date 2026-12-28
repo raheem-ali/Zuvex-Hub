@@ -1,4 +1,5 @@
 'use client';
+import StatsBand from "../../components/StatsBand";
 import { useStats } from "../../components/StatsProvider";
 import React, { useEffect } from 'react';
 
@@ -151,23 +152,7 @@ export default function AboutPage() {
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <section className="pf-stats-strip">
-                <div className="container">
-                    <div className="pf-stats-card reveal in-view">
-                        {stats.map((s) => (
-                            <div className="pf-stat" key={s.label}>
-                                <div className="pf-stat-icon">
-                                    <img src={`./assets/images/${s.img}`} alt={s.alt} width="24" height="24" />
-                                </div>
-                                <div>
-                                    <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
-                                    <div className="label">{s.label}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <StatsBand />
 
             {/* ===== ABOUT US ===== */}
             <section className="section" id="about">

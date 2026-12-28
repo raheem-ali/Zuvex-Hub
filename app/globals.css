@@ -6287,3 +6287,12 @@ header.site-header, header.site-header.solid { position: sticky; top: 0; backgro
 .news-page aside h2 { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
 @media (max-width: 900px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .news-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.pub-row.pub-row--4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pub-row--4 .pub-img img { height: 220px; width: 100%; object-fit: cover; }
+@media (max-width: 900px) { .pub-row.pub-row--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pub-row.pub-row--4 { grid-template-columns: 1fr; } }
+.simple-hero { background: #0b1230; color: #fff; text-align: center; padding: 80px 20px; }
+.simple-hero h1 { color: #fff; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px; }
+.tools input { padding: 10px 16px; border: 1px solid #dde; border-radius: 8px; min-width: 260px; }

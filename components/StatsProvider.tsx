@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 
 // Used only if the API can't be reached
 const defaults = {
+  services: { value: 0, suffix: "" },
   researchers: { value: 500, suffix: "+" },
   publications: { value: 120, suffix: "+" },
   projects: { value: 40, suffix: "+" },

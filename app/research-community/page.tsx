@@ -1,7 +1,7 @@
 import ResearchCommunityPage from "../../components/ResearchCommunityPage";
-import { getMembers } from "../../lib/content";
+import { getMembers, getPublications } from "../../lib/content";
 
 export default async function Page() {
-  const members = await getMembers();
-  return <ResearchCommunityPage members={members ?? []} />;
+  const [members, papers] = await Promise.all([getMembers(), getPublications()]);
+  return <ResearchCommunityPage members={members ?? []} papers={papers ?? []} />;
 }

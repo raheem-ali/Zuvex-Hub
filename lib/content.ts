@@ -31,6 +31,7 @@ export type MemberItem = {
   linkedin_url: string | null; scholar_url: string | null; researchgate_url: string | null;
 };
 export type NewsItem = {
+  category?: "News" | "Event";
   id: number; title: string; summary: string; body: string | null; published_on: string;
   link_url: string | null; image_url: string | null;
 };

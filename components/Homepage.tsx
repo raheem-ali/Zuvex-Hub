@@ -2,6 +2,7 @@
 'use client';
 import type { NewsItem } from "../lib/content";
 import NewsSection from "./NewsSection";
+import StatsBand from "./StatsBand";
 import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from "react";
 
@@ -60,6 +61,7 @@ const Heading = ({
 const ICON = "/assets/images";
 
 const heroImages = [
+  "/hero-team.jpg",
   "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1600&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop",
@@ -238,6 +240,8 @@ export default function HomePage({
           ))}
         </div>
       </section>
+
+      <StatsBand />
 
       {/* ===== ABOUT ===== */}
       <section className="section" id="about" style={{ background: "#F7F8FB" }}>

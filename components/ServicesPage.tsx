@@ -1,4 +1,5 @@
 'use client';
+import StatsBand from "./StatsBand";
 import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from 'react';
 import type { ServiceItem } from './Homepage';
@@ -151,23 +152,7 @@ export default function ServicesPage({ services }: { services: ServiceItem[] | n
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <section className="pf-stats-strip">
-                <div className="container">
-                    <div className="pf-stats-card reveal in-view">
-                        {stats.map((s) => (
-                            <div key={s.label} className="pf-stat">
-                                <div className="pf-stat-icon">
-                                    <img src={`${ICON}/${s.icon}`} alt={`${s.label} Icon`} width="24" height="24" />
-                                </div>
-                                <div>
-                                    <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
-                                    <div className="label">{s.label}</div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <StatsBand />
 
             {/* ===== SERVICES (dynamic) ===== */}
             <section className="section" style={{ background: 'var(--bg-light)' }} id="services">
