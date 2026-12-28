@@ -4,7 +4,7 @@ import "./globals.css";
 import ScrollEffects from "../components/ScrollEffects";
 import Header from "../components/Header";
 import StatsProvider from "../components/StatsProvider";
-import { getStats, getServices } from "../lib/content";
+import { getStats, getNews, getServices } from "../lib/content";
 import Footer from "../components/Footer";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -17,14 +17,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [rows, services] = await Promise.all([getStats(), getServices()]);
-  const stats = [...(rows ?? []), { key: "services", value: services?.length ?? 0, suffix: "" }];
+  const [stats, news, services] = await Promise.all([getStats(), getNews(), getServices()]);
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <ScrollEffects />
-        <Header />
-        <StatsProvider rows={stats}>{children}</StatsProvider>
+        <Header news={(news ?? []).slice(0, 6)} />
+        <StatsProvider rows={stats} services={services?.length ?? 0}>{children}</StatsProvider>
         <Footer />
       </body>
     </html>

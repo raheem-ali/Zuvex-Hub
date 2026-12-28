@@ -3,7 +3,6 @@ import { createContext, useContext } from "react";
 
 // Used only if the API can't be reached
 const defaults = {
-  services: { value: 0, suffix: "" },
   researchers: { value: 500, suffix: "+" },
   publications: { value: 120, suffix: "+" },
   projects: { value: 40, suffix: "+" },
@@ -24,12 +23,19 @@ export type StatRow = { key: string; value: number; suffix: string | null };
 
 const Ctx = createContext<typeof defaults>(defaults);
 
-export default function StatsProvider({ rows, children }: { rows: StatRow[] | null; children: React.ReactNode }) {
+const ServicesCtx = createContext(0);
+
+export default function StatsProvider({ rows, services, children }: { rows: StatRow[] | null; services: number; children: React.ReactNode }) {
   const stats = { ...defaults };
   rows?.forEach((r) => {
     if (r.key in stats) stats[r.key as StatKey] = { value: r.value, suffix: r.suffix ?? "" };
   });
-  return <Ctx.Provider value={stats}>{children}</Ctx.Provider>;
+  return (
+    <ServicesCtx.Provider value={services}>
+      <Ctx.Provider value={stats}>{children}</Ctx.Provider>
+    </ServicesCtx.Provider>
+  );
 }
 
 export const useStats = () => useContext(Ctx);
+export const useServicesCount = () => useContext(ServicesCtx);

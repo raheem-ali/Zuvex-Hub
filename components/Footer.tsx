@@ -17,10 +17,9 @@ const quickLinks = [
 ];
 
 const communityLinks = [
-  { label: "Research Community", href: "/research-community" },
   { label: "Join Community", href: "/research-community" },
   { label: "Publications", href: "/publications" },
-  { label: "Events", href: "/news?type=event" },
+  { label: "Events", href: "/news" },
   { label: "Resources", href: "/research-community" },
 ];
 
@@ -30,7 +29,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="logo"><img src="/logo-white.png" alt="Zuvex Hub" style={{ height: 56, width: "auto" }} /></div>
+            <div className="logo">ZUVEX<span>HUB</span></div>
             <p>Zuvex Hub is a research and development agency committed to empowering researchers and organizations through innovative solutions and collaboration.</p>
             <div className="socials"><a href="#" aria-label="LinkedIn"><LinkedIn /></a></div>
           </div>

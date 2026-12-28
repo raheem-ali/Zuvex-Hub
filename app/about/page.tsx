@@ -1,5 +1,5 @@
 'use client';
-import StatsBand from "../../components/StatsBand";
+import StatsBar from "../../components/StatsBar";
 import { useStats } from "../../components/StatsProvider";
 import React, { useEffect } from 'react';
 
@@ -152,7 +152,7 @@ export default function AboutPage() {
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <StatsBand />
+            <StatsBar />
 
             {/* ===== ABOUT US ===== */}
             <section className="section" id="about">

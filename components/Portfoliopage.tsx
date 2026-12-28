@@ -1,6 +1,6 @@
 'use client';
 
-import StatsBand from "./StatsBand";
+import StatsBar from "./StatsBar";
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -100,7 +100,7 @@ export const PortfolioPage: React.FC<Props> = ({ projects }) => {
       </section>
 
       {/* ===== STATS STRIP ===== */}
-      <StatsBand />
+      <StatsBar />
 
       {/* ===== FILTER + GRID ===== */}
       <section className="pf-filter-section">

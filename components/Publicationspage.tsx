@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
-import StatsBand from "./StatsBand";
+import StatsBar from "./StatsBar";
 import { useStats } from "./StatsProvider";
 import React, { useEffect, useMemo, useState } from 'react';
 
@@ -160,7 +160,7 @@ export default function PublicationsPage({
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <StatsBand />
+            <StatsBar />
 
             {/* ===== PUBLICATIONS LIST ===== */}
             <section className="section" style={{ paddingTop: '36px', paddingBottom: '70px' }}>

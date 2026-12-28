@@ -1,15 +1,19 @@
+import StatsBar from "../../components/StatsBar";
 import NewsList from "../../components/NewsList";
-import StatsBand from "../../components/StatsBand";
 import { getNews } from "../../lib/content";
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
-  const { type } = await searchParams;
+export const metadata = { title: "News & Events | Zuvex Hub" };
+
+export default async function NewsPage() {
   const news = await getNews();
   return (
-    <>
-      <section className="simple-hero"><h1>News and Events</h1></section>
-      <StatsBand />
-      <NewsList key={type ?? "all"} news={news ?? []} type={type === "news" ? "News" : type === "event" ? "Event" : "All"} />
-    </>
+    <main>
+      <div className="page-banner">
+        <h1>News and Events</h1>
+        <p>Announcements, events and workshops from Zuvex Hub.</p>
+      </div>
+      <StatsBar />
+      <NewsList news={news ?? []} />
+    </main>
   );
 }

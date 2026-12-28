@@ -1,7 +1,8 @@
 'use client';
-import StatsBand from "./StatsBand";
 import type { MemberItem } from '../lib/content';
-import { useStats } from "./StatsProvider";
+import StatsBar from "./StatsBar";
+import Partners from "./Partners";
+import type { PublicationItem } from "./Publicationspage";
 import React, { useEffect, useRef, useState } from 'react';
 
 /* ---------- Icons ---------- */
@@ -122,12 +123,6 @@ const I = {
 };
 
 /* ---------- Data ---------- */
-const heroImages = [
-    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1600&auto=format&fit=crop',
-];
 
 const platformList = [
     { label: 'Expert Mentorship', icon: I.users },
@@ -140,23 +135,7 @@ const platformList = [
     { label: 'Global Opportunities', icon: I.globe },
 ];
 
-const stats = [
-    { icon: I.users, key: 'researchers' as const, label: 'Active Researchers' },
-    { icon: I.file, key: 'publications' as const, label: 'Publications' },
-    { icon: I.target, key: 'projects' as const, label: 'Completed Projects' },
-    { icon: I.building, key: 'partners' as const, label: 'Partner Institutions' },
-    { icon: I.globe, key: 'countries' as const, label: 'Countries' },
-    { icon: null, key: 'member_satisfaction' as const, label: 'Member Satisfaction' }, // star icon
-];
 
-const grow = [
-    { icon: I.openBook, title: 'Learn', text: 'Access research guides, tutorials and learning resources.' },
-    { icon: I.edit, title: 'Publish', text: 'Publish your research papers in reputed platforms.' },
-    { icon: I.users, title: 'Collaborate', text: 'Connect with researchers and work on meaningful projects.' },
-    { icon: I.calendar, title: 'Attend Events', text: 'Join webinars, seminars, and international conferences.' },
-    { icon: I.chart, title: 'Analyze Data', text: 'Get support for data analysis using SPSS, SmartPLS, Python, R.' },
-    { icon: I.trophy, title: 'Showcase', text: 'Build your profile and showcase your research achievements.' },
-];
 
 const publications = [
     {
@@ -179,12 +158,6 @@ const publications = [
     },
 ];
 
-const testimonials = [
-    { name: 'Sara Ali', role: 'Research Scholar', text: 'Zuvex Hub Research Community helped me publish my first research paper and connect with amazing researchers.', img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop' },
-    { name: 'Usman Sheikh', role: 'PhD Candidate', text: 'The workshops and mentorship programs are excellent. I improved my research and analytical skills tremendously.', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150&auto=format&fit=crop' },
-    { name: 'Hina Fatima', role: 'Lecturer', text: 'A great platform for networking, collaboration, and staying updated with the latest research trends.', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop' },
-    { name: 'Bilal Ahmed', role: 'Researcher', text: 'I found research partners and opportunities that helped me advance in my academic career.', img: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?q=80&w=150&auto=format&fit=crop' },
-];
 
 const explore = [
     { cls: 'c1', icon: I.users, stroke: 'var(--blue)', title: 'About Community', text: 'Learn about our mission, vision and values.', link: 'Learn More', href: '#platform' },
@@ -196,20 +169,12 @@ const explore = [
 const delay = (i: number, step = 0.04, base = 0.02) =>
     ({ '--reveal-delay': `${(base + i * step).toFixed(2)}s` } as React.CSSProperties);
 
-export default function ResearchCommunityPage({ members, papers }: { members: MemberItem[]; papers: any[] }) {
-    const nums = useStats();
-    const latest = papers.slice(0, 4).map((p) => ({ title: p.title, author: p.authors, date: p.year, tag: p.type, img: p.cover_url || "/logo.png", alt: p.title }));
-    const [heroIndex, setHeroIndex] = useState(0);
-    const [heroPaused, setHeroPaused] = useState(false);
+export default function ResearchCommunityPage({ members, latest }: { members: MemberItem[]; latest: PublicationItem[] }) {
+    // The four newest from the dashboard, or the samples while none are published
+    const cards = latest.length
+        ? latest.slice(0, 4).map((p) => ({ title: p.title, author: p.authors, date: String(p.year), tag: p.type, img: p.cover_url, alt: p.title }))
+        : publications;
     const membersRef = useRef<HTMLDivElement>(null);
-    const testiRef = useRef<HTMLDivElement>(null);
-
-    // Hero background autoplay (pauses on hover)
-    useEffect(() => {
-        if (heroPaused) return;
-        const id = setInterval(() => setHeroIndex((i) => (i + 1) % heroImages.length), 2000);
-        return () => clearInterval(id);
-    }, [heroPaused]);
 
     // Scroll reveal and count-up stats animations
     useEffect(() => {
@@ -227,35 +192,8 @@ export default function ResearchCommunityPage({ members, papers }: { members: Me
         );
         revealEls.forEach((el) => revealObserver.observe(el));
 
-        const counters = document.querySelectorAll('.num[data-count]');
-        const countObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const el = entry.target as HTMLElement;
-                        const target = parseInt(el.dataset.count || '0', 10);
-                        const suffix = el.dataset.suffix || '';
-                        const duration = 1200;
-                        const start = performance.now();
-
-                        const tick = (now: number) => {
-                            const progress = Math.min((now - start) / duration, 1);
-                            const eased = 1 - Math.pow(1 - progress, 3);
-                            el.textContent = Math.round(eased * target) + suffix;
-                            if (progress < 1) requestAnimationFrame(tick);
-                        };
-                        requestAnimationFrame(tick);
-                        countObserver.unobserve(el);
-                    }
-                });
-            },
-            { threshold: 0.4 }
-        );
-        counters.forEach((el) => countObserver.observe(el));
-
         return () => {
             revealObserver.disconnect();
-            countObserver.disconnect();
         };
     }, []);
 
@@ -264,11 +202,11 @@ export default function ResearchCommunityPage({ members, papers }: { members: Me
 
     return (
         <>
-            {/* ===== HERO / BANNER ===== */}
-            <section className="simple-hero"><h1>Research Community</h1><p>A collaborative platform connecting researchers, scholars, students, and professionals.</p></section>
-
-            <StatsBand />
-            <br /><br />
+            <div className="page-banner">
+                <h1>Research Community</h1>
+                <p>A collaborative platform connecting researchers, scholars, students, and professionals to share knowledge and publish research.</p>
+            </div>
+            <StatsBar />
 
             {/* ===== PLATFORM / ABOUT COMMUNITY ===== */}
             <section className="section" id="platform" style={{ paddingTop: 0 }}>
@@ -299,48 +237,6 @@ export default function ResearchCommunityPage({ members, papers }: { members: Me
                 </div>
             </section>
 
-            {/* ===== STATS STRIP ===== */}
-            <section className="stats-strip">
-                <div className="container">
-                    <div className="stats-grid">
-                        {stats.map((s, i) => (
-                            <div className="stat-card reveal" key={s.label} style={delay(i)}>
-                                {s.icon ? (
-                                    <div className="st-ico"><Svg size={18}>{s.icon}</Svg></div>
-                                ) : (
-                                    <div className="st-ico" style={{ color: '#f5a623', background: '#fff3e0' }}>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" />
-                                        </svg>
-                                    </div>
-                                )}
-                                <div className="num" data-count={nums[s.key].value} data-suffix={nums[s.key].suffix}>0</div>
-                                <div className="lbl">{s.label}</div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ===== WHAT YOU CAN DO ===== */}
-            <section className="section">
-                <div className="container">
-                    <div className="section-heading-wrap reveal">
-                        <div className="eyebrow" style={{ justifyContent: 'center' }}>WHAT YOU CAN DO</div>
-                        <h2 className="section-heading">Everything You Need to Grow as a Researcher</h2>
-                    </div>
-                    <div className="grow-grid">
-                        {grow.map((g, i) => (
-                            <div className="grow-card reveal" key={g.title} style={delay(i)}>
-                                <div className="g-ico"><Svg size={22}>{g.icon}</Svg></div>
-                                <h4>{g.title}</h4>
-                                <p>{g.text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
             {/* ===== PUBLICATIONS ===== */}
             <section className="section" style={{ background: 'var(--bg-light)' }} id="publications">
                 <div className="container">
@@ -355,10 +251,10 @@ export default function ResearchCommunityPage({ members, papers }: { members: Me
                                     View All Publications <Svg size={12}>{I.arrow}</Svg>
                                 </a>
                             </div>
-                            <div className="pub-row pub-row--4">
-                                {latest.map((p, i) => (
+                            <div className="pub-row pub-row-4">
+                                {cards.map((p, i) => (
                                     <div className="pub-card reveal" key={p.title} style={delay(i)}>
-                                        <div className="pub-img"><img src={p.img} alt={p.alt} /></div>
+                                        <div className="pub-img">{p.img && <img src={p.img} alt={p.alt} />}</div>
                                         <div className="pub-body">
                                             <h5>{p.title}</h5>
                                             <div className="pub-meta">
@@ -414,97 +310,15 @@ export default function ResearchCommunityPage({ members, papers }: { members: Me
                 </div>
             </section>
 
-            {/* ===== TESTIMONIALS ===== */}
-            <section className="section" style={{ background: 'var(--bg-light)' }}>
-                <div className="container">
-                    <div className="section-heading-wrap reveal">
-                        <div className="eyebrow" style={{ justifyContent: 'center' }}>SUCCESS STORIES</div>
-                        <h2 className="section-heading">What Our Members Say</h2>
-                    </div>
-                    <div className="testi-rc-wrap reveal">
-                        <button className="testi-rc-arrow prev" aria-label="Previous" onClick={() => scrollGrid(testiRef, -1)}>
-                            <Svg size={15}>{I.prev}</Svg>
-                        </button>
-                        <button className="testi-rc-arrow next" aria-label="Next" onClick={() => scrollGrid(testiRef, 1)}>
-                            <Svg size={15}>{I.next}</Svg>
-                        </button>
-                        <div className="testi-rc-grid" ref={testiRef}>
-                            {testimonials.map((t) => (
-                                <div className="testi-rc-card" key={t.name}>
-                                    <div className="testi-stars">★★★★★</div>
-                                    <p>{t.text}</p>
-                                    <div className="testi-rc-person">
-                                        <img src={t.img} alt={t.name} />
-                                        <div>
-                                            <h6>{t.name}</h6><span>{t.role}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+            <section className="cta-final">
+                <h2>Be Part of a Growing Research Community</h2>
+                <p>Connect with researchers, students, academics, and professionals to learn, collaborate and publish.</p>
+                <div className="hero-buttons">
+                    <a href="/contact" className="btn btn-primary">Join Our Community</a>
+                    <a href="/publications" className="btn btn-outline">Explore Publications</a>
                 </div>
             </section>
-
-            {/* ===== EXPLORE RESEARCH COMMUNITY ===== */}
-            <section className="section" id="join">
-                <div className="container">
-                    <div className="section-heading-wrap reveal">
-                        <div className="eyebrow" style={{ justifyContent: 'center' }}>EXPLORE RESEARCH COMMUNITY</div>
-                    </div>
-                    <div className="explore-grid" style={{ marginTop: '-30px' }}>
-                        {explore.map((e, i) => (
-                            <div className={`explore-card ${e.cls} reveal`} key={e.title} style={delay(i)}>
-                                <div className="e-ico"><Svg size={20} stroke={e.stroke}>{e.icon}</Svg></div>
-                                <h5>{e.title}</h5>
-                                <p>{e.text}</p>
-                                <a className="e-link" href={e.href}>
-                                    {e.link} <Svg size={12}>{I.arrow}</Svg>
-                                </a>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ===== NEWSLETTER + JOIN CTA ===== */}
-            <section className="section" style={{ paddingTop: 0, paddingBottom: '90px' }}>
-                <div className="container bottom-grid">
-                    <div className="newsletter-box reveal-left">
-                        <div className="nb-text">
-                            <h4>Stay Updated with Our Newsletter</h4>
-                            <p>Subscribe to receive updates on publications, events, workshops and research opportunities.</p>
-                            <div className="nb-form">
-                                <input type="email" placeholder="Enter your email address" />
-                                <button className="btn btn-primary">Subscribe</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="join-cta-box reveal-right">
-                        <div className="join-cta-text">
-                            <h4>Ready to Join the Future of Research?</h4>
-                            <p>
-                                Become part of a growing network of innovators, researchers and academic professionals
-                                making a real-world impact.
-                            </p>
-                            <div className="join-cta-buttons">
-                                <a href="index.html#get-in-touch" className="btn btn-white">
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                        <Svg size={15}>{I.users}</Svg>
-                                        Join Community
-                                    </span>
-                                </a>
-                                <a href="index.html#get-in-touch" className="btn btn-outline-white">Contact Us</a>
-                            </div>
-                        </div>
-                        <div className="join-cta-media">
-                            <svg width="110" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                {I.globe}
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <Partners />
         </>
     );
 }

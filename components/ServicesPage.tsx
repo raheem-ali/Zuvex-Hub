@@ -1,5 +1,5 @@
 'use client';
-import StatsBand from "./StatsBand";
+import StatsBar from "./StatsBar";
 import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from 'react';
 import type { ServiceItem } from './Homepage';
@@ -152,7 +152,7 @@ export default function ServicesPage({ services }: { services: ServiceItem[] | n
             </section>
 
             {/* ===== STATS STRIP ===== */}
-            <StatsBand />
+            <StatsBar />
 
             {/* ===== SERVICES (dynamic) ===== */}
             <section className="section" style={{ background: 'var(--bg-light)' }} id="services">

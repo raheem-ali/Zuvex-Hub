@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Info, Briefcase, GraduationCap, FolderKanban, Phone, LogIn, Newspaper } from "lucide-react";
+import { Home, Info, Briefcase, GraduationCap, FolderKanban, Phone, LogIn, Newspaper, Megaphone } from "lucide-react";
 
 const DASHBOARD_URL = process.env.NEXT_PUBLIC_DASHBOARD_URL ?? "https://dashboard.zuvexhub.com/login";
 
@@ -13,19 +13,15 @@ const navLinks = [
   { label: "Services", icon: Briefcase, href: "/services", children: [{ label: "Service Details", href: "/services" }] },
   {
     label: "Research Community", icon: GraduationCap, href: "/research-community",
-    children: [
-      { label: "Publications", href: "/publications" }
-    ],
+    children: [{ label: "Publications", href: "/publications" }],
   },
-  {
-    label: "Portfolio", icon: FolderKanban, href: "/portfolio",
-    children: [
-      { label: "All Projects", href: "/portfolio" },
-      { label: "Project Details", href: "/portfolio-details" },
-    ],
-  },
-  { label: "News & Events", icon: Newspaper, href: "/news", children: [{ label: "News", href: "/news?type=news" }, { label: "Events", href: "/news?type=event" }] },
+  { label: "Portfolio", icon: FolderKanban, href: "/portfolio" },
+  { label: "News & Events", icon: Newspaper, href: "/news" },
 ];
+
+// A menu item stays blue on its own page, its sub-pages and its dropdown pages
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
 const Caret = () => (
   <svg className="caret" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -33,7 +29,7 @@ const Caret = () => (
   </svg>
 );
 
-export default function Header() {
+export default function Header({ news = [] }: { news?: { id: number; title: string }[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -53,7 +49,7 @@ export default function Header() {
         <div className="container">
           <span className="topbar-name">ZUVEX HUB: One Hub, Many Solutions</span>
           <nav aria-label="Quick links">
-            <Link href="/news">News</Link>
+            <Link href="/news">News &amp; Events</Link>
             <Link href="/publications">Publications</Link>
             <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer"><LogIn size={14} /> Dashboard sign in</a>
           </nav>
@@ -61,12 +57,12 @@ export default function Header() {
       </div>
       <div className="container nav-wrap">
         <div className="logo">
-          <Link href="/"><img src="/logo.png" alt="Zuvex Hub" style={{ height: 40, width: "auto" }} /></Link>
+          <Link href="/"><img src="/assets/logo.png" alt="Zuvex Hub" className="logo-img" /></Link>
         </div>
 
         <ul className="nav-links" style={mobileMenuStyle}>
           {navLinks.map((l) => (
-            <li key={l.label} className={(l.href === "/" ? pathname === "/" : pathname.startsWith(l.href) || l.children?.some((c) => pathname === c.href)) ? "current" : undefined}>
+            <li key={l.label} className={[l.href, ...(l.children?.map((c) => c.href) ?? [])].some((h) => isActive(pathname, h)) ? "current" : undefined}>
               <Link href={l.href}><l.icon size={16} />{l.label}{l.children && <Caret />}</Link>
               {l.children && (
                 <div className="nav-dropdown">
@@ -78,7 +74,7 @@ export default function Header() {
         </ul>
 
         <div className="nav-cta">
-          <Link href="/contact" className="btn btn-primary" style={{ padding: "10px 20px" }}>
+          <Link href="/contact" className={`btn btn-primary${pathname === "/contact" ? " is-active" : ""}`} style={{ padding: "10px 20px" }}>
             <Phone size={15} /> Contact
           </Link>
           <button className="burger" aria-label="Menu" onClick={() => setMenuOpen(!menuOpen)}>
@@ -86,6 +82,22 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {news.length > 0 && (
+        <div className="ticker">
+          <span className="ticker-label"><Megaphone size={14} /> Latest News</span>
+          <div className="ticker-window">
+            <div className="ticker-track">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="ticker-group" aria-hidden={copy === 1}>
+                  {news.map((n) => <Link key={n.id} href={`/news/${n.id}`} tabIndex={copy ? -1 : 0}>✦ {n.title}</Link>)}
+                </div>
+              ))}
+            </div>
+          </div>
+          <Link href="/news" className="ticker-all">View all →</Link>
+        </div>
+      )}
     </header>
   );
 }

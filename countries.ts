@@ -1,0 +1,1 @@
+export const COUNTRIES: [string, string][] = [["AE", "United Arab Emirates"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["KW", "Kuwait"], ["OM", "Oman"], ["BH", "Bahrain"], ["PK", "Pakistan"], ["IN", "India"], ["EG", "Egypt"], ["GB", "United Kingdom"], ["US", "United States"]];

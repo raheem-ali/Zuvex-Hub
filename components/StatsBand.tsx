@@ -3,7 +3,7 @@ import { Briefcase, FolderCheck, BookOpen, Handshake, Users, Landmark } from "lu
 import { useStats, type StatKey } from "./StatsProvider";
 
 const items: [StatKey, string, typeof Users][] = [
-  ["services", "Services Offered", Briefcase], ["projects", "Projects Delivered", FolderCheck],
+  ["areas", "Services Offered", Briefcase], ["projects", "Projects Delivered", FolderCheck],
   ["publications", "Research Publications", BookOpen], ["happy_clients", "Trusted Clients", Handshake],
   ["researchers", "Research Members", Users], ["partners", "Partner Institutions", Landmark],
 ];

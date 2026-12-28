@@ -1,23 +1,31 @@
 "use client";
 import { useState } from "react";
-import NewsCard from "./NewsCard";
 import type { NewsItem } from "../lib/content";
+import NewsCard from "./NewsCard";
 
-export default function NewsList({ news, type }: { news: NewsItem[]; type: string }) {
-  const [q, setQ] = useState("");
-  const [filter, setFilter] = useState(type);
-  const list = news.filter((n) => (filter === "All" || (n.category ?? "News") === filter) && `${n.title} ${n.summary}`.toLowerCase().includes(q.toLowerCase()));
+export default function NewsList({ news }: { news: NewsItem[] }) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const q = query.trim().toLowerCase();
+  const shown = news.filter(
+    (n) => (category === "All" || (n.category ?? "News") === category) && `${n.title} ${n.summary}`.toLowerCase().includes(q),
+  );
+
   return (
-    <section className="section">
-      <div className="container">
-        <div className="tools">
-          <input placeholder="Search news and events..." value={q} onChange={(e) => setQ(e.target.value)} />
-          {["All", "News", "Event"].map((t) => (
-            <button key={t} className={`btn ${filter === t ? "btn-primary" : ""}`} onClick={() => setFilter(t)}>{t === "Event" ? "Events" : t}</button>
-          ))}
-        </div>
-        {list.length ? <div className="news-grid">{list.map((n) => <NewsCard key={n.id} n={n} />)}</div> : <p style={{ textAlign: "center" }}>Nothing found.</p>}
+    <div className="container news-page">
+      <div className="news-tools">
+        <input type="search" aria-label="Search" placeholder="Search news and events…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <option value="All">All</option>
+          <option value="News">News</option>
+          <option value="Event">Events</option>
+        </select>
       </div>
-    </section>
+      {shown.length ? (
+        <div className="news-grid">{shown.map((n) => <NewsCard key={n.id} n={n} />)}</div>
+      ) : (
+        <p>No news or events found.</p>
+      )}
+    </div>
   );
 }

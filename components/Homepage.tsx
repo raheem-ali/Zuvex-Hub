@@ -1,8 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
+import StatsBar from "./StatsBar";
 import type { NewsItem } from "../lib/content";
+import Partners from "./Partners";
 import NewsSection from "./NewsSection";
-import StatsBand from "./StatsBand";
 import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from "react";
 
@@ -61,11 +62,7 @@ const Heading = ({
 const ICON = "/assets/images";
 
 const heroImages = [
-  "/hero-team.jpg",
-  "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1600&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1600&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1600&auto=format&fit=crop",
+  "/assets/hero-team.jpg", // add more slides here
 ];
 
 const aboutPoints = [
@@ -120,11 +117,6 @@ const portfolio = [
   { img: "photo-1526379095098-d400fd0bf935", title: "Sindhi Keyword Extraction Using BERT", sub: "Natural Language Processing & Research", color: "var(--blue)" },
   { img: "photo-1455390582262-044cdead277a", title: "Academic Research Portfolio", sub: "20+ Thesis, Research Projects & Publications", color: "var(--orange)" },
   { img: "photo-1516321318423-f06f85e504b3", title: "Custom Software & Web Solutions", sub: "Business Applications & Digital Innovation", color: "#17a398" },
-];
-
-const partners = [
-  "Karachi Research Council", "LUMS Innovation Lab", "IBA Data Center",
-  "Dow Health Institute", "NED Engineering Hub", "Aga Khan Research",
 ];
 
 const blogs = [
@@ -235,13 +227,13 @@ export default function HomePage({
           </div>
         </div>
         <div className="hero-slider-dots">
-          {heroImages.map((_, i) => (
+          {heroImages.length > 1 && heroImages.map((_, i) => (
             <button key={i} aria-label={`Slide ${i + 1}`} className={i === heroCurrent ? "active" : ""} onClick={() => setHeroCurrent(i)} />
           ))}
         </div>
       </section>
 
-      <StatsBand />
+      <StatsBar />
 
       {/* ===== ABOUT ===== */}
       <section className="section" id="about" style={{ background: "#F7F8FB" }}>
@@ -348,24 +340,6 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* ===== ACHIEVEMENTS ===== */}
-      <section className="section" style={{ background: "var(--bg-light)" }}>
-        <div className="container">
-          <Heading eyebrow="BY THE NUMBERS" title="Our Achievements" />
-          <div className="achv-grid">
-            {stats.map((s, i) => (
-              <div key={s.label} className="achv-card reveal" style={delay(i)}>
-                <div className="s-icon" style={{ margin: "0 auto 15px" }}>
-                  <img src={`${ICON}/${s.icon}`} alt={`${s.label} icon`} width={54} height={54} />
-                </div>
-                <div className="num">{nums[s.key].value}{nums[s.key].suffix}</div>
-                <div className="label">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <NewsSection news={news} />
 
       {/* ===== TEAM (dynamic) ===== */}
@@ -426,31 +400,6 @@ export default function HomePage({
         </div>
       </section>
 
-      {/* ===== PARTNERS ===== */}
-      <section className="section partners-section" id="partners">
-        <div className="container">
-          <Heading
-            eyebrow="OUR NETWORK" title="Our Community & Collaborations"
-            sub="Building meaningful connections with universities, researchers, businesses, and organizations to promote innovation, knowledge sharing, and digital transformation."
-          />
-          <div className="reveal-scale">
-            {[false, true].map((reverse) => (
-              <div key={String(reverse)} className="logo-marquee-row">
-                {/* list is doubled so the -50% marquee loop is seamless */}
-                <div className={`logo-marquee-track ${reverse ? "reverse" : ""}`}>
-                  {[...partners, ...partners].map((name, idx) => (
-                    <div key={idx} className="logo-chip">
-                      <span className="lc-dot">{name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}</span>
-                      <span>{name}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== CTA ===== */}
       <section className="cta-final">
         <h2 className="reveal">Be Part of a Growing Research Community</h2>
@@ -462,6 +411,8 @@ export default function HomePage({
           <a href="#services" className="btn btn-outline reveal" style={delay(3, 0.1)}>Explore the Community</a>
         </div>
       </section>
+
+      <Partners />
 
       {/* ===== TESTIMONIALS ===== */}
       <section className="section testi-section" id="testimonials">
