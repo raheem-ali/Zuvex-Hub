@@ -61,7 +61,7 @@ export default function Header() {
       </div>
       <div className="container nav-wrap">
         <div className="logo">
-          <Link href="/"><img src="/logo.png" alt="Zuvex Hub" style={{ height: 52, width: "auto" }} /></Link>
+          <Link href="/"><img src="/logo.png" alt="Zuvex Hub" style={{ height: 40, width: "auto" }} /></Link>
         </div>
 
         <ul className="nav-links" style={mobileMenuStyle}>
