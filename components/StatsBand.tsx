@@ -14,7 +14,7 @@ export default function StatsBand() {
     <section className="pf-stats-strip">
       <div className="container">
         <div className="pf-stats-card pf-stats-card--6">
-          <h3 style={{ gridColumn: "1 / -1", textAlign: "center" }}>Zuvex Hub in Numbers</h3>
+          {/* <h3 style={{ gridColumn: "1 / -1", textAlign: "center" }}>Zuvex Hub in Numbers</h3> */}
           {items.map(([key, label, Icon]) => (
             <div className="pf-stat" key={key}>
               <div className="pf-stat-icon"><Icon size={22} /></div>
