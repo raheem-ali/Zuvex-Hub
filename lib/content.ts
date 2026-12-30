@@ -49,3 +49,16 @@ export async function getNewsItem(id: string): Promise<NewsItem | null> {
 
 export const newsDate = (d: string) =>
   new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export type Slide = {
+  id: number; title: string; subtitle: string | null; image_url: string | null;
+  btn_label: string | null; btn_url: string | null; btn2_label: string | null; btn2_url: string | null;
+  card_image_url: string | null; card_badge: string | null; card_title: string | null;
+  card_location: string | null; card_price: string | null; card_note: string | null;
+};
+export type PageContent = { key: string; title: string | null; subtitle: string | null; image_url: string | null };
+export type Review = { id: number; name: string; role: string | null; service: string | null; message: string; rating: number };
+
+export const getSlides = () => getList<Slide>("slides");
+export const getPages = () => getList<PageContent>("pages");
+export const getReviews = () => getList<Review>("reviews");

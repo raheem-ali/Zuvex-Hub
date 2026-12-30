@@ -367,35 +367,6 @@ export const PortfolioDetailsPage: React.FC<Props> = ({ project }) => {
         </section>
       )}
 
-      {/* ===== CTA ===== */}
-      <section className="section" style={{ paddingTop: '80px' }}>
-        <div className="container">
-          <div className="pf-cta-strip reveal">
-            <div className="pf-cta-left">
-              <div className="pf-cta-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <h4>Want to build something similar?</h4>
-                <p>Let&apos;s discuss how we can help you with your next project.</p>
-              </div>
-            </div>
-            <div className="pf-cta-buttons">
-              <Link href="/#get-in-touch" className="btn btn-white">
-                Get Free Consultation
-              </Link>
-              <Link href="/portfolio" className="btn btn-navy-outline">
-                Back to All Projects
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

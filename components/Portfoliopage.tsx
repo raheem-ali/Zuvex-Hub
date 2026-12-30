@@ -1,4 +1,6 @@
 'use client';
+import PageBanner from "./PageBanner";
+import { bannerImages } from "./bannerImages";
 
 import StatsBar from "./StatsBar";
 import React, { useEffect, useMemo, useState } from 'react';
@@ -82,22 +84,7 @@ export const PortfolioPage: React.FC<Props> = ({ projects }) => {
   return (
     <div className="portfolio-page-wrapper">
       {/* ===== PORTFOLIO PAGE BANNER ===== */}
-      <section className="page-header">
-        <div className="page-header-bg"></div>
-        <div className="page-header-overlay"></div>
-        <div className="container">
-          <div className="breadcrumb">
-            <Link href="/">Home</Link>
-            <span className="sep">/</span>
-            <span className="current">Portfolio</span>
-          </div>
-          <h1>Our Portfolio</h1>
-          <p>
-            Explore our diverse portfolio of innovative projects that reflect our commitment to
-            excellence and impact.
-          </p>
-        </div>
-      </section>
+      <PageBanner page="portfolio" title="Our Portfolio" subtitle="Innovative projects that reflect our commitment to excellence and impact." image={bannerImages.portfolio} />
 
       {/* ===== STATS STRIP ===== */}
       <StatsBar />
@@ -252,31 +239,6 @@ export const PortfolioPage: React.FC<Props> = ({ projects }) => {
               </button>
             </div>
           )}
-
-          <div className="pf-cta-strip reveal">
-            <div className="pf-cta-left">
-              <div className="pf-cta-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </div>
-              <div>
-                <h4>Have a project in mind?</h4>
-                <p>Let&apos;s work together to build something amazing.</p>
-              </div>
-            </div>
-            <div className="pf-cta-buttons">
-              <Link href="/#get-in-touch" className="btn btn-white">
-                Get Free Consultation
-              </Link>
-              <Link href="/#get-in-touch" className="btn btn-navy-outline">
-                Contact Us
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
     </div>

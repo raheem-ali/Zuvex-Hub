@@ -1,4 +1,6 @@
 'use client';
+import PageBanner from "../../components/PageBanner";
+import { bannerImages } from "../../components/bannerImages";
 import React, { useEffect, useState } from 'react';
 
 const Svg = ({ size = 12, children }: { size?: number; children: React.ReactNode }) => (
@@ -131,22 +133,7 @@ export default function BlogPage() {
     return (
         <>
             {/* ===== BLOG PAGE BANNER ===== */}
-            <section className="page-header page-header--blog">
-                <div className="page-header-bg"></div>
-                <div className="page-header-overlay"></div>
-                <div className="container" style={{ textAlign: 'left' }}>
-                    <h1>Our Blog</h1>
-                    <div className="breadcrumb">
-                        <a href="index.html">Home</a>
-                        <span className="sep">/</span>
-                        <span className="current">Blog</span>
-                    </div>
-                    <p className="sub">
-                        Insights, tutorials, research, technology trends and business updates to keep you informed and
-                        inspired.
-                    </p>
-                </div>
-            </section>
+            <PageBanner page="blog" title="Our Blog" subtitle="Insights and updates from Zuvex Hub." image={bannerImages.blog} />
 
             {/* ===== BLOG CONTENT ===== */}
             <section className="section" style={{ paddingTop: 0, paddingBottom: '70px' }}>
@@ -298,7 +285,7 @@ export default function BlogPage() {
                                 <p>We love hearing ideas and suggestions for new blog posts.</p>
                             </div>
                         </div>
-                        <a href="index.html#get-in-touch" className="btn btn-primary">Suggest a Topic</a>
+                        <a href="/contact" className="btn btn-primary">Suggest a Topic</a>
                     </div>
                 </div>
             </section>

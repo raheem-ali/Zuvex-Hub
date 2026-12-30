@@ -310,7 +310,7 @@ export default function BlogDetailsPage() {
                         <div className="side-widget help-cta reveal">
                             <h4>Need Professional Help?</h4>
                             <p>Our experts can help you leverage AI and digital solutions for your business.</p>
-                            <a href="index.html#get-in-touch" className="btn btn-primary">
+                            <a href="/contact" className="btn btn-primary">
                                 Get Free Consultation
                                 <Svg><path d="M5 12h14M13 6l6 6-6 6" /></Svg>
                             </a>

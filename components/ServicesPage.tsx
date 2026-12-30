@@ -1,4 +1,6 @@
 'use client';
+import PageBanner from "./PageBanner";
+import { bannerImages } from "./bannerImages";
 import StatsBar from "./StatsBar";
 import { useStats } from "./StatsProvider";
 import React, { useState, useEffect } from 'react';
@@ -137,19 +139,7 @@ export default function ServicesPage({ services }: { services: ServiceItem[] | n
     return (
         <>
             {/* ===== SERVICES PAGE BANNER ===== */}
-            <section className="page-header">
-                <div className="page-header-bg"></div>
-                <div className="page-header-overlay"></div>
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <div className="breadcrumb" style={{ justifyContent: 'center' }}>
-                        <a href="/">Home</a>
-                        <span className="sep">/</span>
-                        <span className="current">Our Services</span>
-                    </div>
-                    <h1 style={{ textAlign: 'center' }}>Our Services</h1>
-                    <p style={{ textAlign: 'center', margin: '0 auto' }}>Transforming Business Performance Through Reliable IT Support</p>
-                </div>
-            </section>
+            <PageBanner page="services" title="Our Services" subtitle="Transforming business performance through reliable IT support." image={bannerImages.services} />
 
             {/* ===== STATS STRIP ===== */}
             <StatsBar />
@@ -228,7 +218,7 @@ export default function ServicesPage({ services }: { services: ServiceItem[] | n
                                         <li key={f}><span className="check"><Check /></span>{f}</li>
                                     ))}
                                 </ul>
-                                <a href="/#get-in-touch" className="btn-orange">{p.cta}</a>
+                                <a href="/contact" className="btn-orange">{p.cta}</a>
                             </div>
                         ))}
                     </div>

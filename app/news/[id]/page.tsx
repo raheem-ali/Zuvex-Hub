@@ -1,3 +1,6 @@
+import PageBanner from "../../../components/PageBanner";
+import { bannerImages } from "../../../components/bannerImages";
+import SectionHeading from "../../../components/SectionHeading";
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,11 +21,11 @@ export default async function NewsDetailPage({ params }: Props) {
   const others = (all ?? []).filter((n) => n.id !== item.id).slice(0, 3);
 
   return (
-    <main className="container news-page">
+    <main>
+      <PageBanner title={item.title} subtitle={newsDate(item.published_on)} image={item.image_url ?? bannerImages.news} />
+      <div className="container news-page">
       <article>
-        <Link href="/#news" className="news-more">Back to news</Link>
-        <h1>{item.title}</h1>
-        <time dateTime={item.published_on}>{newsDate(item.published_on)}</time>
+        <Link href="/news" className="news-more">Back to news</Link>
         {item.image_url && <img src={item.image_url} alt={item.title} />}
         <p className="news-intro">{item.summary}</p>
         {item.body && <div className="news-body">{item.body}</div>}
@@ -32,12 +35,13 @@ export default async function NewsDetailPage({ params }: Props) {
       </article>
       {others.length > 0 && (
         <aside>
-          <h2>More news</h2>
+          <SectionHeading eyebrow="KEEP READING" title="More News" />
           <div className="news-grid">
             {others.map((n) => <NewsCard key={n.id} n={n} />)}
           </div>
         </aside>
       )}
+      </div>
     </main>
   );
 }

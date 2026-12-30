@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading";
 import type { NewsItem } from "../lib/content";
 import NewsCard from "./NewsCard";
 
@@ -8,10 +9,7 @@ export default function NewsSection({ news }: { news: NewsItem[] }) {
   return (
     <section className="section" id="news">
       <div className="container">
-        <div className="news-head">
-          <h2>Latest news</h2>
-          <p>Announcements and updates from Zuvex Hub.</p>
-        </div>
+        <SectionHeading eyebrow="STAY UPDATED" title="Latest News" sub="Announcements and updates from Zuvex Hub." />
         <div className="news-grid">
           {news.slice(0, 3).map((n) => <NewsCard key={n.id} n={n} />)}
         </div>

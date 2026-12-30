@@ -19,11 +19,15 @@ const defaults = {
 };
 
 export type StatKey = keyof typeof defaults;
-export type StatRow = { key: string; value: number; suffix: string | null };
+export type StatRow = {
+  key: string; value: number; suffix: string | null;
+  label: string; icon: string | null; color: string | null; show_in_bar: boolean;
+};
 
 const Ctx = createContext<typeof defaults>(defaults);
 
 const ServicesCtx = createContext(0);
+const RowsCtx = createContext<StatRow[] | null>(null);
 
 export default function StatsProvider({ rows, services, children }: { rows: StatRow[] | null; services: number; children: React.ReactNode }) {
   const stats = { ...defaults };
@@ -31,11 +35,14 @@ export default function StatsProvider({ rows, services, children }: { rows: Stat
     if (r.key in stats) stats[r.key as StatKey] = { value: r.value, suffix: r.suffix ?? "" };
   });
   return (
-    <ServicesCtx.Provider value={services}>
-      <Ctx.Provider value={stats}>{children}</Ctx.Provider>
-    </ServicesCtx.Provider>
+    <RowsCtx.Provider value={rows}>
+      <ServicesCtx.Provider value={services}>
+        <Ctx.Provider value={stats}>{children}</Ctx.Provider>
+      </ServicesCtx.Provider>
+    </RowsCtx.Provider>
   );
 }
 
 export const useStats = () => useContext(Ctx);
 export const useServicesCount = () => useContext(ServicesCtx);
+export const useStatRows = () => useContext(RowsCtx);

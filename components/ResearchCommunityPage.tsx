@@ -1,8 +1,11 @@
 'use client';
+import { useContent } from "./SiteContent";
+import type { PublicationItem } from "./Publicationspage";
+import PageBanner from "./PageBanner";
+import { bannerImages } from "./bannerImages";
 import type { MemberItem } from '../lib/content';
 import StatsBar from "./StatsBar";
 import Partners from "./Partners";
-import type { PublicationItem } from "./Publicationspage";
 import React, { useEffect, useRef, useState } from 'react';
 
 /* ---------- Icons ---------- */
@@ -137,26 +140,6 @@ const platformList = [
 
 
 
-const publications = [
-    {
-        title: 'The Impact of Fintech Innovation on Financial Inclusion',
-        author: 'Ahmed Khan', date: 'May 20, 2024', tag: 'Finance',
-        img: 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&w=500&auto=format&fit=crop',
-        alt: 'Fintech innovation research',
-    },
-    {
-        title: 'Sustainable Development Goals and Environmental Performance',
-        author: 'Sara Ali', date: 'May 18, 2024', tag: 'Sustainability',
-        img: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=500&auto=format&fit=crop',
-        alt: 'Sustainable development research',
-    },
-    {
-        title: 'Artificial Intelligence Adoption in Higher Education',
-        author: 'Usman Sheikh', date: 'May 15, 2024', tag: 'Technology',
-        img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=500&auto=format&fit=crop',
-        alt: 'AI in higher education research',
-    },
-];
 
 
 const explore = [
@@ -170,10 +153,9 @@ const delay = (i: number, step = 0.04, base = 0.02) =>
     ({ '--reveal-delay': `${(base + i * step).toFixed(2)}s` } as React.CSSProperties);
 
 export default function ResearchCommunityPage({ members, latest }: { members: MemberItem[]; latest: PublicationItem[] }) {
-    // The four newest from the dashboard, or the samples while none are published
-    const cards = latest.length
-        ? latest.slice(0, 4).map((p) => ({ title: p.title, author: p.authors, date: String(p.year), tag: p.type, img: p.cover_url, alt: p.title }))
-        : publications;
+    const researchImage = useContent("image.research")?.image_url;
+    // The four newest from the dashboard
+    const cards = latest.slice(0, 4).map((p) => ({ title: p.title, author: p.authors, date: String(p.year), tag: p.type, img: p.cover_url, alt: p.title }));
     const membersRef = useRef<HTMLDivElement>(null);
 
     // Scroll reveal and count-up stats animations
@@ -202,10 +184,7 @@ export default function ResearchCommunityPage({ members, latest }: { members: Me
 
     return (
         <>
-            <div className="page-banner">
-                <h1>Research Community</h1>
-                <p>A collaborative platform connecting researchers, scholars, students, and professionals to share knowledge and publish research.</p>
-            </div>
+            <PageBanner page="research" title="Research Community" subtitle="A collaborative platform connecting researchers, scholars, students, and professionals to share knowledge and publish research." image={bannerImages.research} />
             <StatsBar />
 
             {/* ===== PLATFORM / ABOUT COMMUNITY ===== */}
@@ -213,7 +192,7 @@ export default function ResearchCommunityPage({ members, latest }: { members: Me
                 <div className="container platform-grid">
                     <div className="platform-media reveal-left">
                         <img
-                            src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=900&auto=format&fit=crop"
+                            src={researchImage || "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=900&auto=format&fit=crop"}
                             alt="Students studying together in a library"
                         />
                     </div>
@@ -238,6 +217,7 @@ export default function ResearchCommunityPage({ members, latest }: { members: Me
             </section>
 
             {/* ===== PUBLICATIONS ===== */}
+            {cards.length > 0 && (
             <section className="section" style={{ background: 'var(--bg-light)' }} id="publications">
                 <div className="container">
                     <div className="pe-grid" style={{ gridTemplateColumns: '1fr' }}>
@@ -273,6 +253,7 @@ export default function ResearchCommunityPage({ members, latest }: { members: Me
                     </div>
                 </div>
             </section>
+            )}
 
             {/* ===== MEET OUR COMMUNITY ===== */}
             <section className="section">
@@ -314,7 +295,7 @@ export default function ResearchCommunityPage({ members, latest }: { members: Me
                 <h2>Be Part of a Growing Research Community</h2>
                 <p>Connect with researchers, students, academics, and professionals to learn, collaborate and publish.</p>
                 <div className="hero-buttons">
-                    <a href="/contact" className="btn btn-primary">Join Our Community</a>
+                    <a href="/join" className="btn btn-primary">Join Our Community</a>
                     <a href="/publications" className="btn btn-outline">Explore Publications</a>
                 </div>
             </section>

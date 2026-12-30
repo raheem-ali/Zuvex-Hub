@@ -1,7 +1,7 @@
 import HomePage from "../components/Homepage";
-import { getServices, getTeam, getNews } from "@/lib/content";
+import { getServices, getTeam, getNews, getSlides, getReviews } from "@/lib/content";
 
 export default async function Page() {
-  const [services, team, news] = await Promise.all([getServices(), getTeam(), getNews()]);
-  return <HomePage services={services} team={team} news={news ?? []} />;
+  const [services, team, news, slides, reviews] = await Promise.all([getServices(), getTeam(), getNews(), getSlides(), getReviews()]);
+  return <HomePage services={services} team={team} news={news ?? []} slides={slides} reviews={reviews ?? []} />;
 }

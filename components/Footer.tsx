@@ -1,3 +1,5 @@
+"use client";
+import { useContent } from "./SiteContent";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -10,27 +12,28 @@ const LinkedIn = () => (
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Blog", href: "/#blog" },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Our Services", href: "/services" },
+  { label: "Our Portfolio", href: "/portfolio" },
+  { label: "News & Events", href: "/news" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const communityLinks = [
-  { label: "Join Community", href: "/research-community" },
-  { label: "Publications", href: "/publications" },
-  { label: "Events", href: "/news" },
-  { label: "Resources", href: "/research-community" },
+  { label: "About Research Community", href: "/research-community" },
+  { label: "Community Publications", href: "/publications" },
+  { label: "Join Research Community", href: "/join" },
 ];
 
 export default function Footer() {
+  const bg = useContent("image.footer")?.image_url;
   return (
-    <footer>
+    <footer style={bg ? { backgroundImage: `linear-gradient(rgba(13,32,92,.9), rgba(8,18,56,.94)), url("${bg}")` } : undefined}>
       <div className="container">
         <div className="footer-grid">
           <div>
             <div className="logo">ZUVEX<span>HUB</span></div>
-            <p>Zuvex Hub is a research and development agency committed to empowering researchers and organizations through innovative solutions and collaboration.</p>
+            <div className="foot-tagline">One Hub, Many Solutions</div>
+            <p>Zuvex Hub is a technology and research-driven company dedicated to delivering innovative solutions, empowering researchers, and fostering collaboration for academic and professional excellence.</p>
             <div className="socials"><a href="#" aria-label="LinkedIn"><LinkedIn /></a></div>
           </div>
           <div>
@@ -42,11 +45,12 @@ export default function Footer() {
             <ul>{communityLinks.map((l) => <li key={l.label}><Link href={l.href}>{l.label}</Link></li>)}</ul>
           </div>
           <div>
-            <h5>Contact</h5>
+            <h5>Contact Us</h5>
             <ul className="foot-contact">
-              <li>+92 300 0141342</li>
-              <li>zuvexhub@gmail.com</li>
+              <li><a href="tel:+923000141342">+92 300 0141342</a></li>
+              <li><a href="mailto:zuvexhub@gmail.com">zuvexhub@gmail.com</a></li>
               <li>Karachi, Pakistan</li>
+              <li><a href="https://www.zuvexhub.com" target="_blank" rel="noopener noreferrer">www.zuvexhub.com</a></li>
             </ul>
           </div>
         </div>

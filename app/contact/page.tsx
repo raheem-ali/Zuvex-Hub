@@ -1,3 +1,6 @@
+import SectionHeading from "../../components/SectionHeading";
+import PageBanner from "../../components/PageBanner";
+import { bannerImages } from "../../components/bannerImages";
 import StatsBar from "../../components/StatsBar";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
@@ -12,17 +15,11 @@ const cards = [
 export default function ContactPage() {
   return (
     <main>
-      <div className="page-banner">
-        <h1>Contact Us</h1>
-        <p>Let’s connect and bring your ideas to life.</p>
-      </div>
+      <PageBanner page="contact" title="Contact Us" subtitle="Let’s connect and bring your ideas to life." image={bannerImages.contact} />
       <StatsBar />
       <section className="section">
         <div className="container">
-          <div className="news-head">
-            <h2>Get in Touch</h2>
-            <p>Choose the most convenient way to reach us.</p>
-          </div>
+          <SectionHeading eyebrow="REACH US" title="Get in Touch" sub="Choose the most convenient way to reach us." />
           <div className="contact-grid">
             {cards.map((c) => (
               <div key={c.title} className={`contact-card${c.title === "WhatsApp" ? " whatsapp" : ""}`}>

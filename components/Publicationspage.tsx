@@ -1,5 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 'use client';
+import PageBanner from "./PageBanner";
+import { bannerImages } from "./bannerImages";
+/* eslint-disable @next/next/no-img-element */
 import StatsBar from "./StatsBar";
 import { useStats } from "./StatsProvider";
 import React, { useEffect, useMemo, useState } from 'react';
@@ -142,22 +144,7 @@ export default function PublicationsPage({
     return (
         <>
             {/* ===== PUBLICATIONS BANNER ===== */}
-            <section className="page-header page-header--publications">
-                <div className="page-header-bg"></div>
-                <div className="page-header-overlay"></div>
-                <div className="container" style={{ textAlign: 'center' }}>
-                    <div className="breadcrumb" style={{ justifyContent: 'center' }}>
-                        <a href="/">Home</a>
-                        <span className="sep">/</span>
-                        <span className="current">Publications</span>
-                    </div>
-                    <h1>Publications</h1>
-                    <p className="sub">
-                        Explore our latest research papers, reports, and publications that contribute to knowledge and
-                        innovation.
-                    </p>
-                </div>
-            </section>
+            <PageBanner page="publications" title="Publications" subtitle="Research papers, reports and publications that contribute to knowledge and innovation." image={bannerImages.publications} />
 
             {/* ===== STATS STRIP ===== */}
             <StatsBar />
